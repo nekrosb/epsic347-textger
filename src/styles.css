@@ -87,6 +87,17 @@ button {
   font-weight: 500;
 }
 
+.environment-badge {
+  padding: 3px 6px;
+  border: 1px solid #dfe7dc;
+  border-radius: 4px;
+  background: #f0f4ee;
+  color: var(--green-dark);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
 .status-dot {
   width: 7px;
   height: 7px;

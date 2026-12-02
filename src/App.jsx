@@ -166,6 +166,9 @@ function App() {
           <span>word</span>
         </a>
         <div className="topbar-note">
+          <span className="environment-badge">
+            {import.meta.env.MODE === 'development' ? 'DEV' : 'PROD'}
+          </span>
           <span className="status-dot" />
           No AI
         </div>
