@@ -27,7 +27,7 @@ to `/app` so source changes on the host are visible in the container.
 
 ```bash
 docker build -f Dockerfile.dev -t word-dev .
-docker run --rm -p 5173:5173 -v "${PWD}:/app" -v /app/node_modules word-dev
+docker run --rm -p 5173:5173 -v "${PWD}:/app:Z" -v /app/node_modules word-dev
 ```
 
 Open <http://localhost:5173>. The app displays a `DEV` badge.
