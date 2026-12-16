@@ -1,0 +1,9 @@
+services:
+  app:
+    image: drwykx/text-gen:prod
+    build:
+      target: prod
+    ports:
+      - "80:80"
+    environment:
+      - NODE_ENV=production

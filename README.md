@@ -1,14 +1,13 @@
-# Word
+# Text-generator
 
-A minimalist React app for generating English text and nicknames without an LLM.
-Text is generated locally with RiTa Markov chains from a built-in English corpus;
-nicknames are assembled from built-in word lists. The text generator does not
-interpret custom prompts. Nickname keywords are included directly in generated names.
+A minimalistic React app to generate English texts and nicknames without an LLM.
+Texts are generated locally with RiTa Markov chains from a built-in English corpus;
+Nicknames are assembled from built-in word lists. The text generator does not
+interpret custom prompts. Keywords are already included to generate nicknames.
 
 ## Run locally
-
+For a development build:
 ```bash
-npm install
 npm run dev
 ```
 
@@ -22,29 +21,33 @@ npm run build
 
 ### Development
 
-The development container runs Vite with hot reload. Mount the project folder
-to `/app` so source changes on the host are visible in the container.
+The `compose.dev.yml` will run Vite in a container with hot reloads. Mount the project folder
+to `/app` so you can change the source files in the host's container.
 
 ```bash
-docker build -f Dockerfile.dev -t word-dev .
-docker run --rm -p 5173:5173 -v "${PWD}:/app:Z" -v /app/node_modules word-dev
+docker compose -p dev -f compose.dev.yml up -d --build
 ```
 
-Open <http://localhost:5173>. The app displays a `DEV` badge.
+Open <http://localhost:5173> the app displays a `DEV` badge.
 
 ### Production
 
-The production image builds the app and serves the compiled static files with
-Nginx. Source files are not mounted into this container; changes require a new
-image build.
+The `compose.prod.yml` will replicate an image of the app and it is served with
+Nginx. Source files cannot be mounted in this container.
 
 ```bash
-docker build -f Dockerfile.prod -t word-prod .
-docker run --rm -p 8080:80 word-prod
+docker compose -p prod -f compose.prod.yml up -d
 ```
 
-Open <http://localhost:8080>. The app displays a `PROD` badge.
+Open <http://localhost> the app displays a `PROD` badge.
 
-The two visible environment differences are the `DEV`/`PROD` badge and how
-code changes are deployed: development updates from the mounted source with hot
-reload, while production serves a fixed build from the image.
+### Differences
+
+1. The first visible difference is the `DEV` and `PROD` badges displayed in the corner of the app.
+2. The development's environment can be updated from the mounts by editing the source files. While the production's environment is a fixed image with no mounts.
+3. By entering these commands you will see a clear difference, prod shows all the process when loading the image but dev don't :
+    ```` bash
+    docker logs dev-app-1
+    docker logs prod-app-1
+    ````
+4. Check the containers on Docker Desktop in the stats, you'll see the prod one is static. Now look at the sizes of the images. The dev image is typically heavier.

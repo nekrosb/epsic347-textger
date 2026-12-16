@@ -41,7 +41,7 @@ const NICKNAME_WORDS = {
   },
   Fantasy: {
     first: [
-      'ancient', 'amber', 'dusky', 'woodland', 'scarlet', 'starry', 'winged', 'wise',
+      'ancient', 'amber', 'wdusky', 'woodland', 'scarlet', 'starry', 'winged', 'wise',
       'emerald', 'moonlit', 'gilded', 'enchanted', 'mystic', 'crystal', 'hidden', 'stormborn',
     ],
     second: [

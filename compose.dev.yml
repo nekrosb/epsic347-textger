@@ -1,0 +1,12 @@
+services:
+  app:
+    image: drwykx/text-gen:dev
+    build:
+      target: dev
+    volumes:
+      - .:/app
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+    environment:
+      - NODE_ENV=development
