@@ -19,6 +19,8 @@ npm run build
 
 ## Run with Docker
 
+Source : <https://hub.docker.com/r/drwykx/text-gen>
+
 ### Development
 
 The `compose.dev.yml` will run Vite in a container with hot reloads. Mount the project folder
